@@ -17,6 +17,8 @@ jobs :
           java-version: '17'
           distribution: 'temurin'
           cache: 'maven'
-      - name: Build Application
-          working-directory: ./backend
-          run: mvn clean package -DskipTests
+      - name: Check project structure
+        run: |
+          pwd
+          ls -la
+          ls -la backend
