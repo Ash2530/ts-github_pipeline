@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Task CI/CD Project
 
 A small full-stack application intended for Docker, Kubernetes, GitHub Actions and Argo CD practice.
@@ -37,3 +38,7 @@ DELETE /api/tasks/{id}
 7. Install Argo CD.
 8. Configure Argo CD to watch the GitOps repository.
 9. Move the same setup to EKS/ECR/RDS.
+=======
+# ts-github_pipeline
+this is demo 
+>>>>>>> 3d7b75240ac85db981794b491a35ecac6de02625
