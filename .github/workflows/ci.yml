@@ -21,5 +21,7 @@ jobs :
         run: |
           ls -la backend
           ls -la backend/pom.xml
+      - name: java version
+        run: java -version
           
                
