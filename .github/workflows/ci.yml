@@ -17,6 +17,6 @@ job:
           java-version: '17'
           distribution: 'temurin'
           cache: 'maven'
-        - name:Build Application
+      - name:Build Application
           working-directory: ./backend
           run:mvn clean package -DskipTests
