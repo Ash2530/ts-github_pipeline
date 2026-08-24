@@ -2,21 +2,21 @@ name:CI Pipeline
 on:
   push:
     branches:
-      -main
-job:
+      - main
+jobs :
   build:
-    name:Build Application
+    name: Build Application
     runs-on: ubuntu-latest
 
     steps:
-      - name:Checkout Code
+      - name: Checkout Code
         uses: actions/checkout@v4
-      -name:Setup Java
+      - name: Setup Java
         uses: actions/setup-java@v4
-        with:
+        with :
           java-version: '17'
           distribution: 'temurin'
           cache: 'maven'
-      - name:Build Application
+      - name: Build Application
           working-directory: ./backend
-          run:mvn clean package -DskipTests
+          run: mvn clean package -DskipTests
