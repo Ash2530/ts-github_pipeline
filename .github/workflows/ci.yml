@@ -19,6 +19,7 @@ jobs :
           cache: 'maven'
       - name: Check project structure
         run: |
-          pwd
-          ls -la
           ls -la backend
+          ls -la backend/pom.xml
+          
+               
