@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Task Manager</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 800px; margin: 40px auto; padding: 20px; }
+    h1 { text-align: center; }
+    .add { display: flex; gap: 10px; margin-bottom: 25px; }
+    input { flex: 1; padding: 10px; }
+    button { padding: 10px 16px; cursor: pointer; }
+    li { display: flex; align-items: center; gap: 10px; padding: 12px 0; border-bottom: 1px solid #ddd; }
+    li span { flex: 1; }
+    .done { text-decoration: line-through; }
+    .status { text-align: center; margin-bottom: 15px; }
+  </style>
+</head>
+<body>
+  <h1>Task Manager</h1>
+  <div class="status" id="status">Loading...</div>
+  <div class="add">
+    <input id="title" placeholder="Enter a task">
+    <button onclick="addTask()">Add Task</button>
+  </div>
+  <ul id="tasks"></ul>
+
+<script>
+const API = window.API_URL || "http://localhost:8080/api/tasks";
+
+async function loadTasks() {
+  const response = await fetch(API);
+  const tasks = await response.json();
+  document.getElementById("tasks").innerHTML = tasks.map(t => `
+    <li>
+      <input type="checkbox" ${t.completed ? "checked" : ""}
+             onchange="toggleTask(${t.id}, '${escapeHtml(t.title)}', this.checked)">
+      <span class="${t.completed ? "done" : ""}">${escapeHtml(t.title)}</span>
+      <button onclick="deleteTask(${t.id})">Delete</button>
+    </li>`).join("");
+  document.getElementById("status").textContent = `${tasks.length} task(s)`;
+}
+
+async function addTask() {
+  const input = document.getElementById("title");
+  const title = input.value.trim();
+  if (!title) return;
+  await fetch(API, {
+    method: "POST",
+    headers: {"Content-Type": "application/json"},
+    body: JSON.stringify({title, completed: false})
+  });
+  input.value = "";
+  loadTasks();
+}
+
+async function toggleTask(id, title, completed) {
+  await fetch(`${API}/${id}`, {
+    method: "PUT",
+    headers: {"Content-Type": "application/json"},
+    body: JSON.stringify({title, completed})
+  });
+  loadTasks();
+}
+
+async function deleteTask(id) {
+  await fetch(`${API}/${id}`, {method: "DELETE"});
+  loadTasks();
+}
+
+function escapeHtml(text) {
+  return text.replace(/[&<>"']/g, c => ({
+    "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#039;"
+  }[c]));
+}
+
+loadTasks();
+</script>
+</body>
+</html>
