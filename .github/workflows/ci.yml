@@ -23,5 +23,8 @@ jobs :
           ls -la backend/pom.xml
       - name: java version
         run: java -version
+      - name: Build application
+        working-directory: ./backend
+        run: mvn clean package -DskipTests
           
                
