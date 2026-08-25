@@ -26,5 +26,20 @@ jobs :
       - name: Build application
         working-directory: ./backend
         run: mvn clean package -DskipTests
-          
-               
+
+  test: 
+     name: Test Application    
+     runs-on: ubuntu-latest
+     steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+      - name: Setup Java
+        uses: actions/setup-java@v4
+        with :
+          java-version: '21'
+          distribution: 'temurin'
+          cache: 'maven'
+      - name: Run tests
+        working-directory: ./backend
+        run: mvn test
+      
