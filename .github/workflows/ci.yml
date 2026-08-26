@@ -3,7 +3,7 @@ on:
   push:
     branches:
       - main
-jobs :
+jobs:
   build:
     name: Build Application
     runs-on: ubuntu-latest
