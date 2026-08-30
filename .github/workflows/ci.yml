@@ -124,11 +124,7 @@ jobs:
            username: ${{ secrets.DOCKERHUB_USERNAME }}
            password: ${{ secrets.DOCKERHUB_TOKEN }}
 
-      - name: Tag Docker image
-        run: |
-         docker tag \
-         task-app:${{ github.sha }} \
-         ${{ secrets.DOCKERHUB_USERNAME }}/task-app:${{ github.sha }}
+     
 
       - name: Push Docker image
         run: |
