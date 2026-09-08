@@ -5,3 +5,4 @@ resources:
   - ./backend
   - ./frontend
   - ./postgres
+  - ./hpa.yaml
