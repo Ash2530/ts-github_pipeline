@@ -27,6 +27,12 @@ spec:
               cpu: 100m
             limits:
               cpu: 500m
+          readinessProbe:
+            httpGet:
+              path: /api/tasks/health
+              port: 8080
+            initialDelaySeconds: 10
+            periodSeconds: 5      
           env:
             - name: SPRING_DATASOURCE_URL
               value: jdbc:postgresql://postgres:5432/tasks

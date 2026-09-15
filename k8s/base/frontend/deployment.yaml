@@ -19,4 +19,4 @@ spec:
     spec:
       containers:
         - name: frontend
-          image: ashu956/task-frontend:ad7c2bc9c98e5165b31b4444e6af847cbb7d6d74
+          image: ashu956/task-frontend:e5d118408497c5253d5e97d54f199c50871e616c
