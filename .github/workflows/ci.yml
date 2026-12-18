@@ -15,24 +15,9 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout Code
-        uses: actions/checkout@v4
-
-      - name: Setup Java
-        uses: actions/setup-java@v4
-        with:
-          java-version: '21'
-          distribution: 'temurin'
-          cache: maven
-      - name: java version
-        run: | 
-         echo "java version is:" 
-         java -version
-        
-      - name: Check project structure
-        run: |
-          ls -la backend
-          ls -la backend/pom.xml
+      - name: Setup Environment
+        uses: ./.github/actions/setup-java
+     
 
       - name: Build application
         working-directory: ./backend
