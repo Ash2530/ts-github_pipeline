@@ -24,7 +24,9 @@ jobs:
           java-version: '21'
           distribution: 'temurin'
           cache: maven
-
+      - name: java version
+        run: echo "java version is:" java -version
+        
       - name: Check project structure
         run: |
           ls -la backend
