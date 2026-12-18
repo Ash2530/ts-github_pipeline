@@ -15,6 +15,16 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
+      - name: Checkout Code
+        uses: actions/checkout@v4
+
+      - name: Debug Composite Action Path
+        run: |
+            pwd
+            ls -la .github/actions/setup-java
+            find .github/actions -name "action.yml"
+            git ls-files .github/actions
+
       - name: Setup Environment
         uses: ./.github/actions/setup-java
      
