@@ -14,3 +14,15 @@ runs:
         java-version: '21'
         distribution: 'temurin'
         cache: maven
+        
+    - name: java version
+      shell: bash
+      run: | 
+            echo "java version is:" 
+            java -version
+        
+    - name: Check project structure
+      shell: bash
+      run: |
+            ls -la backend
+            ls -la backend/pom.xml    
