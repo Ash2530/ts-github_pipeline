@@ -25,15 +25,14 @@ jobs:
           distribution: 'temurin'
           cache: maven
       - name: java version
-        run: echo "java version is:" java -version
+        run: | 
+         echo "java version is:" 
+         java -version
         
       - name: Check project structure
         run: |
           ls -la backend
           ls -la backend/pom.xml
-
-      - name: Java version
-        run: java -version
 
       - name: Build application
         working-directory: ./backend
