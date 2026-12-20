@@ -67,14 +67,14 @@ jobs:
         working-directory: ./backend
         run: mvn test
 
-      - name: Show Test Reports
-        if: always()
-        working-directory: ./backend
-        run: |
-           echo "JUnit Test Reports:"
-           ls -lh target/surefire-reports/
-           echo "Test Results:"
-           cat target/surefire-reports/*.txt
+      # - name: Show Test Reports
+      #   if: always()
+      #   working-directory: ./backend
+      #   run: |
+      #      echo "JUnit Test Reports:"
+      #      ls -lh target/surefire-reports/
+      #      echo "Test Results:"
+      #      cat target/surefire-reports/*.txt
 
 
   sonar:
