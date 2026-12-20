@@ -6,7 +6,7 @@ on:
       - main
     paths:
       - 'backend/**'
-      # - '.github/workflows/ci.yml' 
+      - '.github/workflows/ci.yml' 
 
 jobs:
 
@@ -33,6 +33,11 @@ jobs:
         working-directory: ./backend
         run: mvn clean package -DskipTests
 
+      - name: Check generated JAR
+        run: |
+             echo "this is zar file:"
+             ls -la ./backend/target/*.jar
+      
       - name: Upload build artifact
         uses: actions/upload-artifact@v4
         with:
