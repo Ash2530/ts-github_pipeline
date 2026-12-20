@@ -54,16 +54,21 @@ jobs:
       - name: Checkout Code
         uses: actions/checkout@v4
 
-      - name: Setup Java
-        uses: actions/setup-java@v4
-        with:
-          java-version: '21'
-          distribution: 'temurin'
-          cache: maven
+      - name: Setup Environment
+        uses: ./.github/actions/setup-java
 
       - name: Run tests
         working-directory: ./backend
         run: mvn test
+
+      - name: Show Test Reports
+        if: always()
+        working-directory: ./backend
+        run: |
+           echo "JUnit Test Reports:"
+           ls -lh target/surefire-reports/
+           echo "Test Results:"
+           cat target/surefire-reports/*.txt
 
 
   # sonar:
