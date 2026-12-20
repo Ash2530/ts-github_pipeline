@@ -110,12 +110,11 @@ jobs:
         working-directory: ./backend
         env:
           SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
-        run: >
-          mvn -B
-           org.sonarsource.scanner.maven:sonar-maven-plugin:sonar
-          -Dsonar.projectKey=Ash2530_ts-github_pipeline
-          -Dsonar.organization=ash2530
-          -Dsonar.qualitygate.wait=true
+        run: |
+              mvn -B org.sonarsource.scanner.maven:sonar-maven-plugin:sonar \
+              -Dsonar.projectKey=Ash2530_ts-github_pipeline \
+              -Dsonar.organization=ash2530 \
+              -Dsonar.qualitygate.wait=true
   # Docker:
   #   name: Build Docker Image
   #   runs-on: ubuntu-latest
