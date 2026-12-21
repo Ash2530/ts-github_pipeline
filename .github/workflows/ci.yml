@@ -115,6 +115,27 @@ jobs:
               -Dsonar.projectKey=Ash2530_ts-github_pipeline \
               -Dsonar.organization=ash2530 \
               -Dsonar.qualitygate.wait=true
+  aws-auth-test:
+    name: Test AWS OIDC Access
+    runs-on: ubuntu-latest
+
+    permissions:
+      id-token: write
+      contents: read
+      
+    steps:
+      - name: Configure AWS Credentials
+        uses: aws-actions/configure-aws-credentials@v6
+        with:
+          role-to-assume: arn:aws:iam::225631617592:role/GitHubActions-Validation-Role
+          aws-region: us-east-1
+
+      - name: Verify AWS Identity
+        run: aws sts get-caller-identity
+
+  
+  
+  
   # Docker:
   #   name: Build Docker Image
   #   runs-on: ubuntu-latest
